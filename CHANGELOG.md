@@ -28,3 +28,9 @@
   - 新事件 `ads_removed`（message = true/false）
   - IapHub（iap-hub 仓库）买了/恢复/收回去广告时会自动调用，项目不用自己接
 - Flutter 加单元测试 `test/ads_removed_test.dart`
+
+## 0.4.1 — 2026-11-29
+- Flutter：配置新增可选 `testDeviceIds`（测试手机广告 ID 数组），MAX 初始化前调用 `setTestDeviceAdvertisingIds` 登记，这些手机只收到 MAX 测试广告
+  - 原因：MAX 没有通用测试 ID，`testMode=true` 对 MAX 只开详细日志，真机测试拉的是真实广告
+  - testMode=true、mediation=max 但没填 `testDeviceIds` 时，运行时打印警告，`validate_config.py` 也会提示
+- `validate_config.py` 检查 `testDeviceIds` 格式；`_template.json` 加上该字段

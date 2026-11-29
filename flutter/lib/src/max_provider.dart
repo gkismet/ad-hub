@@ -24,6 +24,13 @@ class MaxProvider implements AdProvider {
     _emit = emit;
     if (cfg.maxSdkKey.isEmpty) throw StateError('mediation=max 但配置缺少 maxSdkKey');
     if (cfg.testMode) max.AppLovinMAX.setVerboseLogging(true);
+    // MAX 没有通用测试 ID：只有登记过的设备才出测试广告，其余设备（哪怕 testMode=true）拉的都是真实广告
+    if (cfg.testDeviceIds.isNotEmpty) {
+      max.AppLovinMAX.setTestDeviceAdvertisingIds(cfg.testDeviceIds);
+    } else if (cfg.testMode) {
+      debugPrint('[AdHub] 警告：testMode=true 但 testDeviceIds 为空，MAX 在本机拉的是真实广告，'
+          '不要点击。把本机广告 ID 填进配置 testDeviceIds（AppLovin 日志里搜 "advertising"，或手机 设置→隐私→广告）');
+    }
     _hook();
     _hookAppOpen();
     await max.AppLovinMAX.initialize(cfg.maxSdkKey);

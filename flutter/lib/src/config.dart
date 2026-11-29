@@ -75,12 +75,15 @@ class AdHubConfig {
   final String mediation; // max | admob
   final String maxSdkKey;
   final bool testMode;
+
+  /// 测试设备的广告 ID（Android GAID / iOS IDFA）。MAX 初始化前登记，这些设备只收到测试广告（和 testMode 无关）。
+  final List<String> testDeviceIds;
   final AdUnits android, ios;
   final GlobalCaps global;
   final Map<String, Placement> placements;
 
-  AdHubConfig._(this.app, this.enabled, this.mediation, this.maxSdkKey, this.testMode, this.android, this.ios,
-      this.global, this.placements);
+  AdHubConfig._(this.app, this.enabled, this.mediation, this.maxSdkKey, this.testMode, this.testDeviceIds, this.android,
+      this.ios, this.global, this.placements);
 
   /// 不合法返回 null
   static AdHubConfig? tryParse(Map<String, dynamic> j, String expectedApp) {
@@ -97,6 +100,10 @@ class AdHubConfig {
       (j['mediation'] as String?) ?? 'max',
       (j['maxSdkKey'] as String?) ?? '',
       (j['testMode'] as bool?) ?? false,
+      [
+        for (final x in (j['testDeviceIds'] as List? ?? const []))
+          if (x is String && x.trim().isNotEmpty) x.trim()
+      ],
       AdUnits.fromJson((units?['android'] as Map?)?.cast<String, dynamic>()),
       AdUnits.fromJson((units?['ios'] as Map?)?.cast<String, dynamic>()),
       GlobalCaps.fromJson((j['global'] as Map?)?.cast<String, dynamic>()),

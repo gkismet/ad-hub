@@ -1,6 +1,6 @@
 name: ad_hub
 description: "Team ad module AdHub: AdMob / AppLovin MAX with shared config, frequency capping and unified events."
-version: 0.4.0
+version: 0.4.1
 publish_to: none
 
 environment:

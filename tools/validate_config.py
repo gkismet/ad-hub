@@ -50,6 +50,16 @@ def check(path: Path) -> list[str]:
     test_mode = need("testMode", bool)
     if test_mode:
         warns.append("testMode=true（上线前必须改成 false，否则 AdMob 走测试广告没有收入）")
+    tids = cfg.get("testDeviceIds", [])
+    if not isinstance(tids, list) or not all(isinstance(x, str) for x in tids):
+        errs.append("testDeviceIds 应为字符串数组（测试设备的广告 ID：Android GAID / iOS IDFA）")
+        tids = []
+    else:
+        for x in tids:
+            if not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", x.strip()):
+                errs.append(f"testDeviceIds: {x!r} 不像广告 ID（应为 8-4-4-4-12 的 UUID）")
+    if test_mode and med == "max" and not tids:
+        warns.append("testMode=true 但 testDeviceIds 为空：MAX 没有通用测试 ID，测试机会拉到真实广告（别点），把测试机广告 ID 填进 testDeviceIds")
     sdk_key = cfg.get("maxSdkKey", "")
     if not isinstance(sdk_key, str):
         errs.append("maxSdkKey 应为字符串")

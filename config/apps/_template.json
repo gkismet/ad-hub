@@ -6,6 +6,7 @@
   "mediation": "max",
   "maxSdkKey": "",
   "testMode": true,
+  "testDeviceIds": [],
   "units": {
     "android": { "interstitial": "", "rewarded": "", "banner": "", "app_open": "" },
     "ios": { "interstitial": "", "rewarded": "", "banner": "", "app_open": "" }
