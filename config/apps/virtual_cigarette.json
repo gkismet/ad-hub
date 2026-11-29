@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "app": "virtual_cigarette",
+  "owner": "",
+  "enabled": true,
+  "mediation": "max",
+  "maxSdkKey": "eDiKrDCFsZ60yJslfPlJRcHnNNQsXhVhOZcNz6HWbhVzNGyEELkxtsMe98JHW_-9UUEwsZeCeLqdUbB_allTET",
+  "testMode": false,
+  "testDeviceIds": [],
+  "privacyPolicyUrl": "http://king.gkismet.com/LevelTool_1.html",
+  "units": {
+    "android": { "interstitial": "edba559039cb92ca", "rewarded": "c1b3afdb2b7f0e46", "banner": "e44c15ecb93b7fff", "app_open": "5dddfa48a21a539d" },
+    "ios": { "interstitial": "", "rewarded": "", "banner": "", "app_open": "" }
+  },
+  "global": {
+    "firstInterstitialDelaySec": 60,
+    "interstitialMinIntervalSec": 45,
+    "interstitialMaxPerSession": 20,
+    "interstitialMaxPerDay": 60,
+    "appOpenMinBackgroundSec": 30
+  },
+  "placements": [
+    { "name": "smoking_session_completed", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "smoke_again", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "stage3_back_home", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "smoking_pause_home", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "atelier_equip", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "rankings_exit", "format": "interstitial", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "atelier_reward_unlock", "format": "rewarded", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "stage3_double_merit", "format": "rewarded", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "remove_ads_modal", "format": "rewarded", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "rankings_merit_boost", "format": "rewarded", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "menu_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "atelier_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "rankings_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "stage1_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "stage2_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "stage3_banner", "format": "banner", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "cold_start", "format": "app_open", "enabled": true, "minIntervalSec": 0, "maxPerSession": 0, "maxPerDay": 0 },
+    { "name": "foreground_resume", "format": "app_open", "enabled": true, "minIntervalSec": 120, "maxPerSession": 0, "maxPerDay": 0 }
+  ]
+}

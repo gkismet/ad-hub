@@ -48,10 +48,27 @@ class AdMobProvider implements AdProvider {
             banner: units.banner.isEmpty ? '' : t.banner,
             appOpen: units.appOpen.isEmpty ? '' : t.appOpen)
         : units;
+    if (cfg.privacyPolicyUrl.isNotEmpty) await _gatherConsent();
     await gma.MobileAds.instance.initialize();
     _loadInter();
     _loadRew();
     _loadOpen();
+  }
+
+  /// Google UMP：需要时弹同意表单（GDPR 等地区）。失败不阻塞广告初始化，最多等 15 秒
+  Future<void> _gatherConsent() async {
+    final done = Completer<void>();
+    void finish([Object? e]) {
+      if (e != null) debugPrint('[AdHub] UMP 同意流程失败: $e');
+      if (!done.isCompleted) done.complete();
+    }
+
+    gma.ConsentInformation.instance.requestConsentInfoUpdate(
+      gma.ConsentRequestParameters(),
+      () => gma.ConsentForm.loadAndShowConsentFormIfRequired((err) => finish(err?.message)),
+      (err) => finish(err.message),
+    );
+    await done.future.timeout(const Duration(seconds: 15), onTimeout: () => finish('超时'));
   }
 
   gma.OnPaidEventCallback _onPaid(String? Function() placement, AdHubFormat f) =>

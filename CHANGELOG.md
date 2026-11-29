@@ -34,3 +34,11 @@
   - 原因：MAX 没有通用测试 ID，`testMode=true` 对 MAX 只开详细日志，真机测试拉的是真实广告
   - testMode=true、mediation=max 但没填 `testDeviceIds` 时，运行时打印警告，`validate_config.py` 也会提示
 - `validate_config.py` 检查 `testDeviceIds` 格式；`_template.json` 加上该字段
+
+## 0.4.2 — 2026-11-29
+- Flutter：配置新增可选 `privacyPolicyUrl` / `termsOfServiceUrl`。填了 `privacyPolicyUrl` 时，初始化前先走用户同意流程：
+  - MAX：打开"服务条款和隐私政策"弹窗（`setTermsAndPrivacyPolicyFlowEnabled`），GDPR 地区自动带 Google UMP 同意表单（需在 MAX 后台配好 UMP）
+  - AdMob：走 Google UMP 同意表单，最多等 15 秒，失败不影响广告初始化
+  - 不填和以前完全一样，旧配置不用改
+- `validate_config.py` 检查这两个链接的格式
+- 新增配置 `config/apps/virtual_cigarette.json`

@@ -24,4 +24,17 @@ void main() {
         'demo')!;
     expect(c.testDeviceIds, ['00000000-1111-2222-3333-444444444444']);
   });
+
+  test('privacyPolicyUrl / termsOfServiceUrl：没写时为空（不弹同意流程）', () {
+    final c = AdHubConfig.tryParse(_cfg(), 'demo')!;
+    expect(c.privacyPolicyUrl, isEmpty);
+    expect(c.termsOfServiceUrl, isEmpty);
+  });
+
+  test('privacyPolicyUrl / termsOfServiceUrl：读取并去掉首尾空格', () {
+    final c = AdHubConfig.tryParse(
+        _cfg({'privacyPolicyUrl': ' https://a.com/p ', 'termsOfServiceUrl': 'https://a.com/t'}), 'demo')!;
+    expect(c.privacyPolicyUrl, 'https://a.com/p');
+    expect(c.termsOfServiceUrl, 'https://a.com/t');
+  });
 }

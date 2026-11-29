@@ -31,6 +31,12 @@ class MaxProvider implements AdProvider {
       debugPrint('[AdHub] 警告：testMode=true 但 testDeviceIds 为空，MAX 在本机拉的是真实广告，'
           '不要点击。把本机广告 ID 填进配置 testDeviceIds（AppLovin 日志里搜 "advertising"，或手机 设置→隐私→广告）');
     }
+    // 同意流程要在 initialize 之前打开；不设置用户同意（hasUserConsent），交给弹窗/UMP 决定
+    if (cfg.privacyPolicyUrl.isNotEmpty) {
+      max.AppLovinMAX.setTermsAndPrivacyPolicyFlowEnabled(true);
+      max.AppLovinMAX.setPrivacyPolicyUrl(cfg.privacyPolicyUrl);
+      if (cfg.termsOfServiceUrl.isNotEmpty) max.AppLovinMAX.setTermsOfServiceUrl(cfg.termsOfServiceUrl);
+    }
     _hook();
     _hookAppOpen();
     await max.AppLovinMAX.initialize(cfg.maxSdkKey);

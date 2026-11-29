@@ -66,6 +66,15 @@ def check(path: Path) -> list[str]:
     elif med == "max" and not sdk_key:
         warns.append("mediation=max 但 maxSdkKey 为空（Flutter 端初始化需要；Unity 端在 Integration Manager 里填）")
 
+    for k in ("privacyPolicyUrl", "termsOfServiceUrl"):  # 0.4.2 新增，可选
+        v = cfg.get(k, "")
+        if not isinstance(v, str):
+            errs.append(f"{k} 应为字符串（没有就省略或填空串）")
+        elif v and not re.match(r"^https?://", v):
+            errs.append(f"{k} 应为 http:// 或 https:// 开头的链接")
+    if cfg.get("termsOfServiceUrl") and not cfg.get("privacyPolicyUrl"):
+        warns.append("填了 termsOfServiceUrl 但 privacyPolicyUrl 为空：同意弹窗不会打开")
+
     units = need("units", dict) or {}
     for plat in ("android", "ios"):
         u = units.get(plat)

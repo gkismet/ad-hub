@@ -78,12 +78,19 @@ class AdHubConfig {
 
   /// 测试设备的广告 ID（Android GAID / iOS IDFA）。MAX 初始化前登记，这些设备只收到测试广告（和 testMode 无关）。
   final List<String> testDeviceIds;
+
+  /// 隐私政策链接。非空时初始化前先走同意流程：MAX 打开"服务条款和隐私政策"弹窗（GDPR 地区自动带 Google UMP 同意表单），
+  /// AdMob 走 Google UMP 同意表单。0.4.2 新增，可省略（空 = 不弹，和以前一样）
+  final String privacyPolicyUrl;
+
+  /// 服务条款链接，可省略。只有 MAX 用
+  final String termsOfServiceUrl;
   final AdUnits android, ios;
   final GlobalCaps global;
   final Map<String, Placement> placements;
 
-  AdHubConfig._(this.app, this.enabled, this.mediation, this.maxSdkKey, this.testMode, this.testDeviceIds, this.android,
-      this.ios, this.global, this.placements);
+  AdHubConfig._(this.app, this.enabled, this.mediation, this.maxSdkKey, this.testMode, this.testDeviceIds,
+      this.privacyPolicyUrl, this.termsOfServiceUrl, this.android, this.ios, this.global, this.placements);
 
   /// 不合法返回 null
   static AdHubConfig? tryParse(Map<String, dynamic> j, String expectedApp) {
@@ -104,6 +111,8 @@ class AdHubConfig {
         for (final x in (j['testDeviceIds'] as List? ?? const []))
           if (x is String && x.trim().isNotEmpty) x.trim()
       ],
+      ((j['privacyPolicyUrl'] as String?) ?? '').trim(),
+      ((j['termsOfServiceUrl'] as String?) ?? '').trim(),
       AdUnits.fromJson((units?['android'] as Map?)?.cast<String, dynamic>()),
       AdUnits.fromJson((units?['ios'] as Map?)?.cast<String, dynamic>()),
       GlobalCaps.fromJson((j['global'] as Map?)?.cast<String, dynamic>()),
