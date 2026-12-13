@@ -1,40 +1,11 @@
-# ad-hub —— 团队统一广告模块
+# ad-hub（已停更 / Archived）
 
-每个人的项目各自开发，广告统一管理：
+**2026-12-13 起本仓库不再更新。** Flutter 包 `ad_hub`、广告配置和工具已经搬到团队内部 SVN 的 AdHub 目录，和 Unity 的 GK 广告框架基准放在一起，以后只在那里维护。
 
-```
-ad-hub/
-├─ skill/gk-adhub/         给 Claude Code / Codex 用的 skill：教它按团队规范接广告
-├─ config/apps/            每个项目一份广告配置（广告位、单元 ID、开关、频控）
-├─ unity/Assets/AdHub/     Unity 模块（源码，同步进项目）
-├─ flutter/                Flutter 包 ad_hub（git 依赖引用）
-└─ tools/                  校验配置、同步 Unity 模块、安装 skill
-```
+- 新项目：从团队 SVN 的 AdHub 用 `tools/sync_flutter.ps1` 把包拷进项目的 `packages/ad_hub`，pubspec 写 `ad_hub: { path: packages/ad_hub }`；配置用 `tools/sync_config.ps1` 拷进 `assets/adhub_config.json`。
+- 老项目：如果 pubspec 里还是 `git: url: https://github.com/gkismet/ad-hub.git`，请改成上面的 path 依赖。已有的 tag（v0.3.1 ~ v0.4.2）保留，现有项目暂时照常能拉到。
+- 和 iap_hub 联动去广告：`IapHub.init(..., onAdsRemoved: AdHub.setAdsRemoved)`（iap_hub 不会自动调用）。
 
-支持：AppLovin MAX（默认，AdMob 走 MAX 下的 Google bidding）/ AdMob 直连；插屏、激励、横幅、开屏；配置统一维护、随包发布；频控；统一埋点事件（含收益）。
+---
 
-## 同事第一次用
-1. clone 本仓库（路径里不要有中文）：`git clone https://github.com/gkismet/ad-hub.git`
-2. 安装 skill（自动识别本机装了 Claude Code 还是 Codex，两个都有就都装）：
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File tools\install_skill.ps1
-   ```
-   只装一边：加 `-Target claude` 或 `-Target codex`。装到的位置：
-   - Claude Code：`%USERPROFILE%\.claude\skills\gk-adhub`
-   - Codex：`%USERPROFILE%\.agents\skills\gk-adhub`（Codex 里看不到的话加 `-Copy` 重装）
-3. 重开 Claude Code / Codex，在自己的项目里说"接一下广告"/"加个复活激励视频"即可。AI 会先列广告位建议表，你确认后才动手。
-
-## 核心规则
-- 代码里只写广告位名字，ID 和开关在 `config/apps/<app>.json`
-- 改配置 → `tools\sync_config.ps1 -App <app> -Project <项目>`（自动校验再拷进项目）→ 提交 → 出包
-- 不在项目里改 AdHub 源码；要改就改这个仓库，升 `VERSION`，写 `CHANGELOG.md`
-
-## 负责人待办
-- [ ] 如团队共用一个 MAX 账号，把 SDK Key 填进各项目配置的 `maxSdkKey`
-
-## 配置
-正本在 `config/apps/<app>.json`，随包发布，不依赖服务器。改配置要重新出包才对玩家生效。
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\sync_config.ps1 -App my_app -Project D:\Games\MyGame
-```
-自动识别 Unity（→ `Assets/Resources/adhub_config.json`）/ Flutter（→ `assets/adhub_config.json`）。
+**This repository is archived as of 2026-12-13.** The Flutter package `ad_hub`, its configs and tools now live in the team's internal SVN (AdHub). Existing tags (v0.3.1 – v0.4.2) are kept so current git dependencies keep resolving; new work happens only in SVN.
